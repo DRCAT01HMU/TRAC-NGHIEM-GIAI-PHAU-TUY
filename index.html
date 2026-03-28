@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU TỤY</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #fbbf24; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d97706; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU TỤY
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+ 
+Phần I: Đại Cương, Vị Trí và Liên Quan 
+Mục A: Vị Trí, Kích Thước và Các Phần của Tụy
+Câu 1: Tụy thực hiện hai chức năng chính là gì?
+A. Tiêu hóa và bài tiết
+B. Nội tiết và ngoại tiết
+C. Hấp thu và chuyển hóa
+D. Lọc máu và tạo máu
+Đáp án: B
+Giải thích: Tụy là một tuyến tiêu hóa lớn, có chức năng kép. Phần lớn mô tụy là tụy ngoại tiết, có nhiệm vụ tiết ra các enzyme tiêu hóa protein, lipid và carbohydrate. Xen kẽ trong đó là các tiểu đảo Langerhans, cấu thành phần tụy nội tiết, chịu trách nhiệm tiết hormone (insulin, glucagon) để điều hòa đường huyết.
+Câu 2: Thứ tự các phần của khối chính của tụy, kể từ tá tràng sang lách (từ phải sang trái), là gì?
+A. Đầu, cổ, đuôi, thân
+B. Đuôi, thân, cổ, đầu
+C. Đầu, cổ, thân, đuôi
+D. Cổ, đầu, thân, đuôi
+Đáp án: C
+Giải thích: Tụy có hình dạng giống một chiếc lưỡi, mỏng dần từ phải sang trái. Khối chính của tụy được chia thành bốn phần theo thứ tự từ phải sang trái là: đầu tụy (ôm lấy tá tràng), cổ tụy, thân tụy và đuôi tụy (chạm tới rốn lách). Ngoài ra còn có một khối phụ là mỏm móc.
+Câu 3: Tụy nằm ở vị trí nào trong ổ bụng?
+A. Nằm hoàn toàn trong phúc mạc, ngay dưới gan
+B. Nằm sau phúc mạc, vắt ngang qua thành bụng sau
+C. Nằm trong mạc treo ruột non
+D. Nằm ở hạ vị, trước các quai ruột
+Đáp án: B
+Giải thích: Tụy là một tạng nằm sau phúc mạc. Nó chạy gần như ngang qua thành bụng sau, ở phía sau dạ dày. Tụy vắt ngang qua trước thân các đốt sống thắt lưng trên, cụ thể là các đốt sống thắt lưng I và II.
+Câu 4: Đặc điểm nào sau đây mô tả đúng về vị trí của đuôi tụy?
+A. Bị vây quanh bởi 3 phần đầu của tá tràng
+B. Nằm trước tĩnh mạch cửa
+C. Chạm tới rốn lách
+D. Nằm trước động mạch chủ
+Đáp án: C
+Giải thích: Đuôi tụy là phần tận cùng bên trái của tụy. Nó có thể ngắn hoặc dài và thường đi tới rốn lách. Đuôi tụy cùng với các mạch máu lách di động trong hai lá của dây chằng lách - thận. Các lựa chọn khác mô tả: A - đầu tụy, B - cổ tụy, D - mỏm móc của đầu tụy.
+Câu 5: Chức năng của các tế bào trong tiểu đảo Langerhans là gì?
+A. Tiết ra các enzyme tiêu hóa lipid
+B. Tiết ra dịch tụy ngoại tiết
+C. Tiết ra insulin và glucagon
+D. Dẫn lưu dịch từ các nang tuyến
+Đáp án: C
+Giải thích: Các tiểu đảo Langerhans là thành phần nội tiết của tụy. Các tế bào trong các tiểu đảo này tiết ra các hormone như insulin và glucagon, được đổ thẳng vào máu để tham gia vào việc điều hòa chuyển hóa glucose của cơ thể. Các chức năng còn lại thuộc về phần tụy ngoại tiết.
+Mục B: Liên Quan của Đầu Tụy và Mỏm Móc
+Câu 6: Cấu trúc nào sau đây bị vây quanh bởi đầu tụy và có mối liên quan dính chặt với bờ ngoài của đầu tụy?
+A. Dạ dày
+B. Hỗng tràng
+C. Đại tràng ngang
+D. Tá tràng
+Đáp án: D
+Giải thích: Đầu tụy có hình dẹt, nằm trong "khung" được tạo bởi tá tràng. Cụ thể, đầu tụy bị vây quanh bởi ba phần đầu của tá tràng và bờ ngoài của nó dính chặt với phần xuống của tá tràng. Mối liên quan này rất quan trọng về mặt phẫu thuật và bệnh học.
+Câu 7: Một khối u ở đầu tụy có khả năng gây vàng da tắc mật do chèn ép vào cấu trúc nào sau đây?
+A. Tĩnh mạch cửa
+B. Ống tụy chính
+C. Ống mật chủ
+D. Động mạch vị - tá tràng
+Đáp án: C
+Giải thích: Liên quan sau của đầu tụy là một vị trí giải phẫu cực kỳ quan trọng. Ống mật chủ chạy ở mặt sau đầu tụy, có thể nằm trong một rãnh hoặc đi xuyên qua mô tụy. Do đó, một khối u phát triển ở đầu tụy rất dễ chèn ép hoặc xâm lấn vào ống mật chủ, gây tắc nghẽn dòng chảy của mật và dẫn đến triệu chứng vàng da.
+Câu 8: Mỏm móc của tụy có vị trí đặc trưng là nằm sau cấu trúc nào?
+A. Tĩnh mạch chủ dưới
+B. Động mạch chủ bụng
+C. Các mạch mạc treo tràng trên
+D. Ống mật chủ
+Đáp án: C
+Giải thích: Mỏm móc là phần nhô ra từ phần dưới-trái của đầu tụy, hướng lên trên và sang trái. Vị trí giải phẫu đặc biệt của nó là nằm kẹp giữa động mạch chủ bụng (phía sau) và các mạch mạc treo tràng trên (động mạch và tĩnh mạch) ở phía trước. Do đó, nó nằm sau các mạch mạc treo tràng trên.
+Câu 9: Rễ của cấu trúc nào sau đây băng ngang qua mặt trước của đầu tụy?
+A. Mạc treo ruột non
+B. Mạc treo đại tràng sigma
+C. Mạc treo đại tràng ngang
+D. Mạc nối nhỏ
+Đáp án: C
+Giải thích: Mặt trước của đầu tụy được phúc mạc phủ và có một liên quan quan trọng là rễ mạc treo đại tràng ngang. Rễ này băng ngang qua đầu tụy và là nơi phúc mạc lật lên để che phủ mặt trước của tụy.
+Câu 10: Liên quan sau của đầu tụy bao gồm tất cả các cấu trúc sau, NGOẠI TRỪ:
+A. Tĩnh mạch chủ dưới
+B. Ống mật chủ
+C. Phần tận cùng của các tĩnh mạch thận
+D. Tĩnh mạch lách
+Đáp án: D
+Giải thích: Mặt sau của đầu tụy liên quan mật thiết với tĩnh mạch chủ dưới, ống mật chủ và phần tận cùng của các tĩnh mạch thận. Tĩnh mạch lách chủ yếu liên quan với mặt sau của thân và đuôi tụy, không phải đầu tụy.
+Mục C: Liên Quan của Cổ, Thân và Đuôi Tụy
+Câu 11: Cổ tụy là một mốc giải phẫu quan trọng vì nó nằm ngay trước sự hình thành của cấu trúc mạch máu nào?
+A. Động mạch chủ bụng
+B. Tĩnh mạch chủ dưới
+C. Tĩnh mạch cửa
+D. Động mạch thân tạng
+Đáp án: C
+Giải thích: Cổ tụy là phần hẹp nối giữa đầu và thân tụy. Vị trí của nó có ý nghĩa phẫu thuật rất lớn vì nó nằm ngay phía trước nơi hợp lưu của tĩnh mạch mạc treo tràng trên và tĩnh mạch lách để tạo thành tĩnh mạch cửa. Các tĩnh mạch này tạo thành một khuyết sâu ở mặt sau cổ tụy.
+Câu 12: Cấu trúc nào chạy dọc trong một rãnh ở mặt sau của thân tụy, ngăn cách tụy với thận trái và động mạch chủ?
+A. Tĩnh mạch mạc treo tràng dưới
+B. Tĩnh mạch lách
+C. Động mạch thận trái
+D. Tĩnh mạch chủ dưới
+Đáp án: B
+Giải thích: Mặt sau của thân tụy không có phúc mạc che phủ và liên quan với nhiều cấu trúc quan trọng. Tĩnh mạch lách chạy từ trái sang phải trong một rãnh ở mặt sau thân tụy, nằm giữa tụy và các cấu trúc phía sau như động mạch chủ và thận trái, trước khi hợp với tĩnh mạch mạc treo tràng trên để tạo thành tĩnh mạch cửa.
+Câu 13: Bờ trước của thân tụy là nơi bám của cấu trúc nào?
+A. Dây chằng gan - vị
+B. Mạc nối lớn
+C. Mạc treo đại tràng ngang
+D. Dây chằng vị - lách
+Đáp án: C
+Giải thích: Thân tụy có ba bờ: trên, dưới và trước. Bờ trước là nơi bám của mạc treo đại tràng ngang. Tại bờ này, hai lá của mạc treo đại tràng ngang tách ra, một lá chạy lên trên phủ mặt trước-trên, lá còn lại chạy xuống dưới phủ mặt trước-dưới của thân tụy.
+Câu 14: Trong phẫu thuật cắt lách, đuôi tụy có nguy cơ bị tổn thương do nó nằm trong cấu trúc nào cùng với các mạch máu của lách?
+A. Dây chằng vị - lách
+B. Dây chằng hoành - lách
+C. Dây chằng lách - thận
+D. Mạc nối lớn
+Đáp án: C
+Giải thích: Đuôi tụy có thể rất dài và đi đến tận rốn lách. Nó cùng với động mạch và tĩnh mạch lách nằm giữa hai lá của dây chằng lách - thận. Do đó, khi thực hiện kẹp và cắt cuống lách trong phẫu thuật cắt lách, nếu không cẩn thận, phẫu thuật viên có thể kẹp phải hoặc làm tổn thương đuôi tụy.
+Câu 15: Mặt trước-trên của thân tụy được phúc mạc phủ và liên quan với dạ dày qua một khoang ảo gọi là:
+A. Túi mạc nối (hậu cung mạc nối)
+B. Khoang Morison
+C. Túi cùng Douglas
+D. Khoang sau phúc mạc
+Đáp án: A
+Giải thích: Mặt trước-trên của thân tụy được phúc mạc thành sau của túi mạc nối che phủ. Khoang này, còn gọi là hậu cung mạc nối, nằm giữa mặt sau của dạ dày và mặt trước-trên của tụy. Đây là một không gian quan trọng trong các bệnh lý như viêm tụy cấp, nơi dịch tụy có thể tích tụ.
+ 
+Phần II: Cấu Tạo Trong và Hệ Thống Ống Tụy
+Mục A: Mô Tụy và Các Ống Tụy
+Câu 16: Thành phần nào chiếm khối lượng lớn nhất của mô tụy và chịu trách nhiệm sản xuất enzyme tiêu hóa?
+A. Các tiểu đảo Langerhans
+B. Mô tụy ngoại tiết (các nang tuyến)
+C. Hệ thống ống dẫn
+D. Mô liên kết và mạch máu
+Đáp án: B
+Giải thích: Tụy được cấu tạo bởi hai loại mô tuyến. Khối mô tuyến chính và chiếm phần lớn thể tích là mô tụy ngoại tiết. Mô này bao gồm nhiều tiểu thùy, mỗi tiểu thùy lại do nhiều nang tuyến hợp thành. Các tế bào của nang tuyến có nhiệm vụ tiết ra dịch tụy chứa enzyme tiêu hóa.
+Câu 17: Ống tụy chính (ống Wirsung) có đường đi như thế nào trong tụy?
+A. Chỉ chạy trong đầu tụy và đổ vào tá tràng
+B. Chạy ngang qua suốt chiều dài đuôi và thân tụy, sau đó đi chếch xuống dưới qua đầu tụy
+C. Chạy dọc theo bờ trên của tụy
+D. Bắt nguồn từ mỏm móc và chạy thẳng ra tá tràng
+Đáp án: B
+Giải thích: Ống tụy chính (còn gọi là ống Wirsung) là ống dẫn lưu chính của tụy. Nó bắt đầu từ đuôi tụy, chạy ngang qua suốt chiều dài của đuôi và thân tụy. Khi đến vùng cổ tụy, nó đổi hướng, đi chếch xuống dưới và sang phải, xuyên qua đầu tụy để hợp với ống mật chủ và đổ vào tá tràng.
+Câu 18: Ống tụy phụ (ống Santorini) chủ yếu dẫn lưu dịch tụy từ phần nào của tụy?
+A. Đuôi tụy
+B. Thân tụy
+C. Phần trên đầu tụy
+D. Phần dưới đầu tụy
+Đáp án: D
+Giải thích: Ống tụy phụ (ống Santorini) thường dẫn lưu dịch tụy từ phần dưới của đầu tụy. Nó thường tách ra từ ống tụy chính ở đoạn uốn cong (vùng cổ tụy) và chạy thẳng sang phải để đổ vào tá tràng tại nhú tá tràng bé, nằm phía trên nhú tá tràng lớn.
+Câu 19: Tỷ lệ ống tụy phụ không thông với ống tụy chính là bao nhiêu?
+A. 5%
+B. 9%
+C. 15%
+D. 20%
+Đáp án: B
+Giải thích: Trong đa số các trường hợp, ống tụy phụ có một nhánh nối thông với ống tụy chính. Tuy nhiên, ống tụy phụ không thông với ống tụy chính trong khoảng 9% các trường hợp. Tình trạng này có liên quan đến một biến thể giải phẫu gọi là tụy chia.
+Câu 20: Một bệnh nhân bị viêm tụy tái phát. Chụp cộng hưởng từ đường mật-tụy (MRCP) cho thấy phần lớn nhu mô tụy được dẫn lưu qua nhú tá bé. Biến thể giải phẫu nào có khả năng giải thích tình trạng này nhất?
+A. Tụy hình nhẫn
+B. Tụy lạc chỗ
+C. Tụy chia 
+D. Bất sản đuôi tụy
+Đáp án: C
+Giải thích: Tụy chia là một biến thể bẩm sinh trong đó hệ thống ống dẫn của mầm tụy lưng và mầm tụy bụng không hợp nhất với nhau. Kết quả là phần lớn tụy (thân, đuôi, phần trên đầu tụy) được dẫn lưu bởi ống của mầm tụy lưng (trở thành ống Santorini) và đổ ra ở nhú tá bé. Việc một ống nhỏ phải dẫn lưu cho phần lớn tụy có thể gây tắc nghẽn tương đối và dẫn đến viêm tụy tái phát. Việc ống tụy phụ không thông với ống chính (như trong câu 19) là một dạng của tình trạng này.
+Mục B: Bóng Gan Tụy và Cơ Vòng Oddi
+Câu 21: Bóng gan tụy (bóng Vater) được hình thành do sự hợp nhất của hai cấu trúc nào?
+A. Ống tụy chính và ống tụy phụ
+B. Ống mật chủ và ống tụy chính
+C. Ống gan chung và ống túi mật
+D. Ống mật chủ và ống tụy phụ
+Đáp án: B
+Giải thích: Ống tụy chính, sau khi đi qua đầu tụy, thường hợp nhất với ống mật chủ để tạo thành một đoạn ống chung ngắn. Đoạn ống chung này thường phình ra, tạo nên cấu trúc gọi là bóng gan tụy (bóng Vater) trước khi đổ vào tá tràng.
+Câu 22: Bóng gan tụy đổ vào phần nào của tá tràng và tại cấu trúc nào?
+A. Phần trên tá tràng, tại nhú tá tràng bé
+B. Phần xuống tá tràng, tại nhú tá tràng lớn
+C. Phần ngang tá tràng, tại nếp ngang
+D. Phần lên tá tràng, tại góc tá-hỗng tràng
+Đáp án: B
+Giải thích: Bóng gan tụy đổ vào lòng tá tràng tại đỉnh của một cấu trúc nhô lên gọi là nhú tá tràng lớn. Nhú tá tràng lớn nằm ở thành trong của phần xuống (đoạn D2) của tá tràng.
+Câu 23: Cấu trúc cơ vòng nào bao quanh đoạn cuối của bóng gan tụy và có vai trò điều hòa dòng chảy của mật và dịch tụy vào tá tràng?
+A. Cơ thắt môn vị
+B. Cơ thắt bóng gan tụy (cơ vòng Oddi)
+C. Cơ treo tá tràng (cơ Treitz)
+D. Cơ vòng của tá tràng
+Đáp án: B
+Giải thích: Các thớ cơ vòng ở quanh đầu đổ vào tá tràng của bóng gan tụy tạo nên một cấu trúc cơ chuyên biệt gọi là cơ thắt bóng gan tụy, hay còn được biết đến với tên gọi cơ vòng Oddi. Cơ này co thắt để ngăn dòng chảy của mật và dịch tụy vào tá tràng giữa các bữa ăn và giãn ra khi cần thiết.
+Câu 24: Ống tụy phụ (khi tồn tại) thường đổ vào tá tràng tại đâu?
+A. Cùng vị trí với bóng gan tụy
+B. Tại nhú tá tràng bé
+C. Tại môn vị
+D. Tại góc tá-hỗng tràng
+Đáp án: B
+Giải thích: Trong khi ống tụy chính đổ vào nhú tá tràng lớn, ống tụy phụ chạy một đường riêng và đổ vào tá tràng ở một vị trí khác, cao hơn một chút, gọi là nhú tá tràng bé.
+Câu 25: Một viên sỏi mật nhỏ di chuyển từ túi mật xuống ống mật chủ và bị kẹt tại bóng gan tụy. Tình trạng này có khả năng gây ra hậu quả lâm sàng nào sau đây?
+A. Chỉ gây tắc ruột non
+B. Chỉ gây vàng da đơn thuần
+C. Gây viêm dạ dày cấp
+D. Gây viêm tụy cấp và tắc mật
+Đáp án: D
+Giải thích: Bóng gan tụy là nơi hợp lưu của cả đường mật và đường tụy. Một viên sỏi bị kẹt tại đây sẽ gây tắc nghẽn cả hai hệ thống. Việc tắc nghẽn ống mật chủ gây ứ mật và vàng da. Việc tắc nghẽn ống tụy chính làm tăng áp lực trong lòng ống, hoạt hóa sớm các enzyme tụy và gây ra viêm tụy cấp. Đây là cơ chế giải phẫu kinh điển của bệnh lý sỏi kẹt Oddi gây viêm tụy cấp.
+ 
+Phần III: Mạch Máu, Bạch Huyết và Thần Kinh
+Mục A: Cung Cấp Động Mạch
+Câu 26: Thân và đuôi tụy được cấp máu chủ yếu bởi các nhánh của động mạch nào?
+A. Động mạch gan chung
+B. Động mạch mạc treo tràng trên
+C. Động mạch lách
+D. Động mạch thận trái
+Đáp án: C
+Giải thích: Động mạch lách chạy dọc bờ trên của thân và đuôi tụy. Trên đường đi, nó cho ra nhiều nhánh để cấp máu cho phần này của tụy, bao gồm động mạch tụy lưng, động mạch tụy lớn và động mạch đuôi tụy.
+Câu 27: Đầu tụy nhận máu từ hai nguồn chính là nhánh của động mạch vị-tá tràng và nhánh của động mạch nào sau đây?
+A. Động mạch thân tạng
+B. Động mạch mạc treo tràng trên
+C. Động mạch gan riêng
+D. Động mạch vị trái
+Đáp án: B
+Giải thích: Đầu tụy và tá tràng có chung nguồn cấp máu rất phong phú, tạo thành các cung động mạch. Nguồn cấp máu này đến từ hai hệ thống lớn:
+1. Động mạch vị-tá tràng (nhánh của động mạch gan chung từ thân tạng) cho ra các động mạch tá-tụy trên (trước và sau).
+2. Động mạch mạc treo tràng trên cho ra động mạch tá-tụy dưới (với hai nhánh trước và sau).
+Hai hệ thống này nối với nhau tạo thành các cung mạch quanh đầu tụy.
+Câu 28: Động mạch tá-tụy trên trước và động mạch tá-tụy trên sau là các nhánh của động mạch nào?
+A. Động mạch mạc treo tràng trên
+B. Động mạch lách
+C. Động mạch vị-tá tràng
+D. Động mạch gan chung
+Đáp án: C
+Giải thích: Động mạch vị-tá tràng, sau khi tách ra từ động mạch gan chung, chạy xuống sau tá tràng và chia thành các nhánh tận. Trong số đó có các động mạch tá-tụy trên trước và sau, chịu trách nhiệm cấp máu cho phần trên của đầu tụy và tá tràng.
+Câu 29: Trong phẫu thuật cắt khối tá tụy (phẫu thuật Whipple), việc phải kiểm soát nguồn mạch từ cả động mạch thân tạng và động mạch mạc treo tràng trên phản ánh điều gì về mặt giải phẫu?
+A. Tụy là một tạng rất giàu mạch máu.
+B. Đầu tụy có nguồn cấp máu kép từ hai hệ thống động mạch khác nhau.
+C. Tĩnh mạch cửa nằm ngay sau cổ tụy.
+D. Tụy và lách có chung nguồn cấp máu.
+Đáp án: B
+Giải thích: Đây là một câu hỏi ứng dụng kiến thức giải phẫu mạch máu. Việc đầu tụy được cấp máu bởi cả nhánh từ động mạch thân tạng (qua động mạch vị-tá tràng) và nhánh từ động mạch mạc treo tràng trên (qua động mạch tá-tụy dưới) là một đặc điểm giải phẫu quan trọng. Nó tạo ra một mạng lưới nối thông giữa hệ thống mạch máu của ruột trước và ruột giữa. Về mặt phẫu thuật, điều này có nghĩa là để cắt bỏ hoàn toàn khối tá tụy và kiểm soát chảy máu, phẫu thuật viên phải xác định và thắt các nhánh đến từ cả hai nguồn này.
+Câu 30: Các động mạch nào sau đây nối tiếp với nhau trong mô tụy dọc theo bờ dưới thân tụy?
+A. Động mạch tá-tụy trên trước và động mạch tá-tụy dưới trước
+B. Nhánh trái động mạch tụy lưng, động mạch tụy lớn và động mạch đuôi tụy
+C. Động mạch vị mạc nối phải và động mạch vị mạc nối trái
+D. Các nhánh của động mạch lách và các nhánh của động mạch thận
+Đáp án: B
+Giải thích: Một cung động mạch chạy dọc theo chiều dài của thân tụy. Cung này được hình thành bởi sự nối tiếp của nhánh trái động mạch tụy lưng, động mạch tụy lớn và động mạch đuôi tụy. Tất cả các động mạch này đều là nhánh của động mạch lách.
+Mục B: Dẫn Lưu Tĩnh Mạch và Bạch Huyết
+Câu 31: Máu tĩnh mạch từ toàn bộ tụy cuối cùng đều được dẫn lưu vào hệ thống tĩnh mạch nào?
+A. Hệ thống tĩnh mạch chủ dưới
+B. Hệ thống tĩnh mạch cửa
+C. Hệ thống tĩnh mạch đơn 
+D. Hệ thống tĩnh mạch thận
+Đáp án: B
+Giải thích: Các tĩnh mạch của tụy đi kèm với các động mạch tương ứng và tất cả đều đổ vào hệ thống tĩnh mạch cửa. Máu từ thân và đuôi tụy chủ yếu đổ vào tĩnh mạch lách. Máu từ đầu và cổ tụy đổ vào tĩnh mạch mạc treo tràng trên và trực tiếp vào tĩnh mạch cửa. Do đó, toàn bộ máu tĩnh mạch từ tụy đều đi qua gan trước khi trở về tuần hoàn chung.
+Câu 32: Các tĩnh mạch dẫn lưu trực tiếp cho thân và đuôi tụy chủ yếu đổ vào đâu?
+A. Tĩnh mạch mạc treo tràng trên
+B. Tĩnh mạch lách
+C. Tĩnh mạch chủ dưới
+D. Tĩnh mạch thận trái
+Đáp án: B
+Giải thích: Tĩnh mạch lách chạy trong rãnh ở mặt sau của thân và đuôi tụy. Trên đường đi, nó nhận nhiều nhánh tĩnh mạch nhỏ từ mô tụy của thân và đuôi. Sau đó, tĩnh mạch lách sẽ hợp với tĩnh mạch mạc treo tràng trên để tạo thành tĩnh mạch cửa.
+Câu 33: Bạch huyết từ thân và đuôi tụy được dẫn lưu chủ yếu đến nhóm hạch nào?
+A. Các hạch mạc treo tràng trên
+B. Các hạch quanh động mạch chủ
+C. Các hạch tụy - lách
+D. Các hạch sau phúc mạc
+Đáp án: C
+Giải thích: Đường đi của các mạch bạch huyết thường song parallel với các động mạch. Bạch huyết từ thân và đuôi tụy đi theo động mạch lách và các nhánh của nó để đổ vào các hạch bạch huyết tụy - lách, nằm dọc theo bờ trên của tụy.
+Câu 34: Một khối u ác tính ở đầu tụy có khả năng di căn theo đường bạch huyết đến nhóm hạch nào đầu tiên?
+A. Các hạch ở rốn lách
+B. Các hạch trung thất
+C. Các hạch nách
+D. Các hạch quanh động mạch tá-tụy và mạc treo tràng trên
+Đáp án: D
+Giải thích: Sự dẫn lưu bạch huyết của đầu tụy đi theo các động mạch cấp máu cho nó. Do đó, các mạch bạch huyết từ đầu tụy sẽ đi đến các hạch nằm dọc theo động mạch tá-tụy, động mạch mạc treo tràng trên và động mạch gan chung. Đây là những nhóm hạch vùng đầu tiên mà ung thư đầu tụy có khả năng di căn tới.
+Câu 35: Thần kinh tự chủ chi phối cho tụy và tá tràng có nguồn gốc từ đâu?
+A. Đám rối cổ và thần kinh hoành
+B. Các dây thần kinh gian sườn
+C. Đám rối tạng và đám rối mạc treo tràng trên
+D. Đám rối thắt lưng - cùng
+Đáp án: C
+Giải thích: Tụy nhận sự chi phối của hệ thần kinh tự chủ (giao cảm và phó giao cảm). Các sợi thần kinh này tách ra từ đám rối tạng và đám rối mạc treo tràng trên để đến chi phối cho cả tụy và tá tràng.
+ 
+Phần IV: Tình Huống Lâm Sàng và Giải Phẫu Phẫu Thuật
+Mục A: Bệnh Lý Khối Tá Tụy
+Câu 36 (Case 1): Một bệnh nhân nam, 65 tuổi, đến khám vì vàng da tăng dần, không đau, kèm theo sụt cân nhiều trong 3 tháng. Siêu âm bụng phát hiện một khối u kích thước 3 cm ở vùng đầu tụy. Cơ chế giải phẫu nào giải thích rõ nhất triệu chứng vàng da của bệnh nhân?
+A. Khối u chèn ép tĩnh mạch cửa gây tăng áp lực tĩnh mạch cửa.
+B. Khối u xâm lấn vào thành tá tràng gây tắc nghẽn đường tiêu hóa.
+C. Khối u chèn ép vào ống mật chủ khi nó đi qua mặt sau đầu tụy.
+D. Khối u phá hủy các tiểu đảo Langerhans gây đái tháo đường.
+Đáp án: C
+Giải thích: Đây là một case lâm sàng kinh điển của ung thư đầu tụy. Triệu chứng "vàng da không đau" là dấu hiệu chỉ điểm. Về mặt giải phẫu, ống mật chủ có một đoạn chạy trong rãnh hoặc xuyên qua nhu mô ở mặt sau đầu tụy. Một khối u ở vị trí này sẽ chèn ép từ từ vào ống mật chủ, gây tắc nghẽn dòng chảy của mật một cách không hoàn toàn rồi đến hoàn toàn, dẫn đến ứ mật và vàng da. Do sự chèn ép diễn ra từ từ nên thường không gây đau như sỏi kẹt.
+Câu 37 (Case 2): Một bệnh nhân được chẩn đoán có khối u lớn ở mỏm móc của tụy. Dựa vào vị trí giải phẫu đặc biệt của mỏm móc, cấu trúc mạch máu nào có nguy cơ bị chèn ép hoặc xâm lấn cao nhất?
+A. Động mạch và tĩnh mạch lách
+B. Động mạch và tĩnh mạch mạc treo tràng trên
+C. Tĩnh mạch chủ dưới
+D. Động mạch thận phải
+Đáp án: B
+Giải thích: Mỏm móc của tụy có một liên quan giải phẫu vô cùng quan trọng: nó nằm vắt ra sau động mạch và tĩnh mạch mạc treo tràng trên. Do đó, một khối u phát triển từ mỏm móc sẽ tiếp xúc trực tiếp và có nguy cơ cao chèn ép hoặc xâm lấn vào các mạch máu này, có thể gây ra các triệu chứng của thiếu máu ruột hoặc huyết khối tĩnh mạch.
+Câu 38 (Case 3): Một bệnh nhân nhập viện vì nôn ói nhiều sau ăn. Nội soi và chụp CT cho thấy một khối u lớn ở đầu tụy gây hẹp lòng tá tràng. Dựa vào mối liên quan giải phẫu, phần nào của tá tràng có khả năng bị ảnh hưởng trực tiếp nhất?
+A. Hành tá tràng (phần trên)
+B. Phần xuống của tá tràng
+C. Phần ngang của tá tràng
+D. Góc tá-hỗng tràng
+Đáp án: B
+Giải thích: Đầu tụy nằm gọn trong "khung" của tá tràng, và bờ ngoài của nó dính chặt với phần xuống (đoạn D2) của tá tràng. Một khối u lớn ở đầu tụy sẽ phát triển và chèn ép trực tiếp vào lòng của phần xuống tá tràng, gây ra hội chứng tắc nghẽn lối ra của dạ dày.
+Câu 39 (Case 4): Một bệnh nhân ung thư đầu tụy được phát hiện có huyết khối tĩnh mạch cửa trên phim CT. Con đường giải phẫu nào giải thích cho biến chứng này?
+A. Sự liên quan trực tiếp giữa đuôi tụy và tĩnh mạch lách.
+B. Sự liên quan trực tiếp giữa cổ tụy và mặt trước của tĩnh mạch cửa.
+C. Sự dẫn lưu tĩnh mạch của tụy vào hệ tĩnh mạch chủ dưới.
+D. Sự xâm lấn của u vào động mạch mạc treo tràng trên.
+Đáp án: B
+Giải thích: Cổ tụy nằm ngay phía trước nơi hợp lưu tạo thành tĩnh mạch cửa. Một khối u ở vùng đầu-cổ tụy có thể dễ dàng xâm lấn ra sau, vào thành của tĩnh mạch cửa, gây ra tình trạng viêm và hình thành huyết khối. Đây là một dấu hiệu cho thấy bệnh đã ở giai đoạn tiến triển.
+Câu 40 (Case 5): Phẫu thuật tiêu chuẩn để điều trị ung thư đầu tụy là phẫu thuật cắt khối tá-tụy. Lý do giải phẫu cốt lõi nào bắt buộc phải cắt bỏ tá tràng cùng với đầu tụy?
+A. Vì tá tràng và đầu tụy đều nằm sau phúc mạc.
+B. Vì ống tụy chính đổ vào tá tràng.
+C. Vì tá tràng dính chặt vào đầu tụy và chúng có chung nguồn cấp máu.
+D. Vì tá tràng dễ bị di căn ung thư từ tụy.
+Đáp án: C
+Giải thích: Hai lý do chính. Thứ nhất, đầu tụy và tá tràng dính chặt vào nhau về mặt cấu trúc. Thứ hai, và quan trọng hơn, chúng có chung một nguồn cấp máu phức tạp từ các cung động mạch tá-tụy (xuất phát từ cả động mạch thân tạng và động mạch mạc treo tràng trên). Không thể tách rời đầu tụy ra khỏi tá tràng mà vẫn bảo tồn được nguồn máu nuôi cho tá tràng. Do đó, việc cắt bỏ đầu tụy bắt buộc phải đi kèm với cắt bỏ tá tràng.
+Mục B: Bệnh Lý Thân, Đuôi Tụy và Chấn Thương
+Câu 41 (Case 6): Một bệnh nhân bị chấn thương bụng kín sau một vụ tai nạn giao thông. Phim CT cho thấy một đường vỡ ở thân tụy và tụ máu quanh thận trái. Mối liên quan giải phẫu nào giải thích cho tổn thương đồng thời này?
+A. Thân tụy nằm trước cột sống, dễ bị ép vỡ.
+B. Mặt sau của thân tụy liên quan trực tiếp với thận trái và cuống thận trái.
+C. Đuôi tụy nằm trong dây chằng lách-thận.
+D. Thân tụy được cấp máu bởi động mạch lách.
+Đáp án: B
+Giải thích: Mặt sau của thân tụy không được phúc mạc che phủ và liên quan trực tiếp với nhiều cấu trúc sau phúc mạc. Trong đó, nó liên quan mật thiết với cực trên và mặt trước của thận trái, cũng như cuống thận trái (động mạch và tĩnh mạch thận). Một lực tác động mạnh vào vùng thượng vị có thể ép tụy vào cột sống và đồng thời làm tổn thương các tạng nằm ngay sau nó như thận trái.
+Câu 42 (Case 7): Trong một ca phẫu thuật cắt lách do vỡ lách, phẫu thuật viên đã vô tình làm tổn thương đuôi tụy, gây rò dịch tụy sau mổ. Tai biến này xảy ra do đuôi tụy nằm trong cấu trúc giải phẫu nào?
+A. Mạc nối lớn
+B. Dây chằng vị - lách
+C. Dây chằng lách - thận
+D. Túi mạc nối
+Đáp án: C
+Giải thích: Đuôi tụy, đặc biệt khi nó dài, sẽ đi vào giữa hai lá của dây chằng lách-thận cùng với động mạch và tĩnh mạch lách để tiến tới rốn lách. Khi phẫu thuật viên kẹp và cắt cuống lách (nằm trong dây chằng này), nếu không xác định cẩn thận giới hạn của đuôi tụy, họ có thể kẹp hoặc khâu phải đuôi tụy, gây tổn thương nhu mô và ống tụy.
+Câu 43 (Case 8): Một khối u ở thân tụy được chẩn đoán là không thể cắt bỏ do đã xâm lấn vào cấu trúc mạch máu lớn chạy ngay trong rãnh ở mặt sau của nó. Cấu trúc mạch máu đó là gì?
+A. Tĩnh mạch chủ dưới
+B. Động mạch chủ bụng
+C. Tĩnh mạch mạc treo tràng trên
+D. Tĩnh mạch lách
+Đáp án: D
+Giải thích: Tĩnh mạch lách có một đường đi đặc biệt là chạy trong một rãnh (hoặc đôi khi là một đường hầm) ở mặt sau của thân và đuôi tụy. Nó nhận rất nhiều nhánh tĩnh mạch nhỏ trực tiếp từ nhu mô tụy. Do mối liên quan mật thiết này, một khối u ở thân tụy rất dễ xâm lấn vào tĩnh mạch lách, khiến cho việc phẫu thuật cắt bỏ khối u trở nên cực kỳ khó khăn hoặc không thể thực hiện được.
+Câu 44 (Case 9): Một bệnh nhân bị viêm tụy cấp hoại tử nặng. Dịch viêm và mô hoại tử có khả năng tích tụ nhiều nhất ở khoang giải phẫu nào sau đây do liên quan trực tiếp với mặt trước của tụy?
+A. Khoang sau phúc mạc
+B. Khoang dưới hoành phải (Khoang Morison)
+C. Túi mạc nối (Hậu cung mạc nối)
+D. Rãnh đại tràng phải
+Đáp án: C
+Giải thích: Mặt trước-trên của thân tụy tạo nên thành sau của túi mạc nối (hay hậu cung mạc nối). Khi tụy bị viêm, các enzyme tiêu hóa bị hoạt hóa sẽ thoát ra ngoài, gây viêm và tụ dịch. Do vị trí giải phẫu này, dịch viêm từ mặt trước tụy sẽ tích tụ một cách tự nhiên trong túi mạc nối, tạo thành các nang giả tụy hoặc ổ tụ dịch cấp tính.
+Câu 45 (Case 10): Một phẫu thuật viên đang thực hiện phẫu thuật cắt thân và đuôi tụy để điều trị một khối u nang. Động mạch chính mà phẫu thuật viên cần phải nhận diện và kiểm soát các nhánh của nó để cấp máu cho vùng này là động mạch nào?
+A. Động mạch vị-tá tràng
+B. Động mạch mạc treo tràng trên
+C. Động mạch lách
+D. Động mạch gan chung
+Đáp án: C
+Giải thích: Nguồn cấp máu chính cho toàn bộ phần thân và đuôi tụy đến từ các nhánh của động mạch lách, bao gồm động mạch tụy lưng, động mạch tụy lớn và các nhánh nhỏ khác. Động mạch lách chạy dọc bờ trên của tụy. Do đó, trong phẫu thuật cắt thân và đuôi tụy, việc kiểm soát động mạch lách và các nhánh của nó là bước tối quan trọng để cầm máu.
+Mục C: Nguyên Tắc Giải Phẫu trong Phẫu Thuật Tụy
+Câu 46 (Case 11): Phẫu thuật Whipple là một phẫu thuật lớn, cắt bỏ đầu tụy, tá tràng, túi mật, và phần xa của ống mật chủ. Điều kiện giải phẫu nào là tiên quyết để có thể thực hiện được phẫu thuật này một cách an toàn?
+A. Khối u chưa xâm lấn vào tĩnh mạch lách.
+B. Khối u chưa xâm lấn vào mặt phẳng giữa cổ tụy và tĩnh mạch cửa.
+C. Khối u còn nằm hoàn toàn trong nhu mô tụy.
+D. Bệnh nhân không có di căn gan.
+Đáp án: B
+Giải thích: Một trong những tiêu chuẩn về khả năng cắt bỏ đối với u đầu tụy: "Cắt bỏ đầu tụy có thể thực hiện được với điều kiện khối u chưa xâm lấn tới mặt phẳng giữa cổ tụy và tĩnh mạch cửa". Mặt phẳng này là một mốc phẫu thuật cực kỳ quan trọng. Nếu khối u đã vượt qua mặt phẳng này và xâm lấn vào tĩnh mạch cửa hoặc tĩnh mạch mạc treo tràng trên, việc bóc tách khối u ra khỏi các mạch máu lớn này sẽ không thể thực hiện được một cách an toàn và triệt để.
+Câu 47 (Case 12): Một bệnh nhân có một khối u lành tính nhỏ ở thân tụy. Phẫu thuật viên dự định thực hiện phẫu thuật cắt thân đuôi tụy bảo tồn lách. Điều kiện giải phẫu nào cho phép thực hiện kỹ thuật này?
+A. Khối u có kích thước nhỏ hơn 2 cm.
+B. Khối u chưa xâm lấn tĩnh mạch lách.
+C. Bệnh nhân còn trẻ tuổi.
+D. Khối u nằm gần đuôi tụy hơn là thân tụy.
+Đáp án: B
+Giải thích: Việc cắt thân đuôi tụy thường đi kèm với cắt lách vì các mạch máu nuôi lách (động mạch và tĩnh mạch lách) có liên quan mật thiết với thân và đuôi tụy. Phẫu thuật bảo tồn lách đòi hỏi phải bóc tách cẩn thận các nhánh mạch máu từ động mạch và tĩnh mạch lách đi vào tụy. Điều này chỉ có thể thực hiện được nếu khối u chưa xâm lấn vào thân chính của tĩnh mạch lách, cho phép phẫu thuật viên bảo tồn được mạch máu này để nuôi lách.
+Câu 48 (Case 13): Trong lúc thực hiện phẫu thuật Whipple, sau khi đã kẹp và cắt động mạch vị-tá tràng, phẫu thuật viên vẫn thấy có máu động mạch chảy ra từ diện cắt ở đầu tụy. Nguồn chảy máu này có khả năng đến từ đâu?
+A. Các nhánh của động mạch lách.
+B. Các nhánh của động mạch vị trái.
+C. Động mạch tá-tụy dưới từ động mạch mạc treo tràng trên.
+D. Một nhánh bất thường từ động mạch chủ.
+Đáp án: C
+Giải thích: Case về nguồn cấp máu kép của đầu tụy. Kẹp động mạch vị-tá tràng chỉ cắt đứt nguồn máu từ cung tá-tụy trên (xuất phát từ thân tạng). Đầu tụy vẫn còn nhận máu từ cung tá-tụy dưới, là nhánh của động mạch mạc treo tràng trên. Do đó, máu vẫn tiếp tục chảy từ nguồn này cho đến khi nó được kiểm soát. Điều này nhấn mạnh sự tồn tại của vòng nối quan trọng giữa hệ thống mạch của ruột trước và ruột giữa tại đầu tụy.
+Câu 49 (Case 14): Một bệnh nhân được chẩn đoán ung thư đầu tụy. Hình ảnh học cho thấy khối u đã xâm lấn ra sau, bao bọc và làm hẹp tĩnh mạch chủ dưới. Dựa vào liên quan giải phẫu, tiên lượng phẫu thuật của bệnh nhân này là gì?
+A. Có thể cắt bỏ, nhưng cần tạo hình lại tĩnh mạch chủ dưới.
+B. Không thể cắt bỏ do đã xâm lấn vào một cấu trúc mạch máu lớn không thể thay thế.
+C. Có thể cắt bỏ dễ dàng vì tĩnh mạch chủ dưới nằm xa tụy.
+D. Cần hóa trị trước để thu nhỏ khối u rồi mới phẫu thuật.
+Đáp án: B
+Giải thích: Mặt sau của đầu tụy liên quan trực tiếp với tĩnh mạch chủ dưới. Việc khối u xâm lấn vào một mạch máu lớn và tối quan trọng như tĩnh mạch chủ dưới thường được xem là một chống chỉ định cho phẫu thuật cắt bỏ triệt căn. Việc bóc tách khối u khỏi tĩnh mạch chủ dưới là cực kỳ nguy hiểm và gần như không thể thực hiện được.
+Câu 50 (Case 15): Hình ảnh CT cho thấy một khối u tụy xâm lấn vào nguyên ủy của động mạch mạc treo tràng trên. Phần nào của tụy có liên quan gần nhất với cấu trúc này?
+A. Đuôi tụy
+B. Thân tụy
+C. Mỏm móc
+D. Bờ trên thân tụy
+Đáp án: B
+Giải thích: Mặt sau của thân tụy, gần với cổ tụy, liên quan trực tiếp với động mạch chủ và nguyên ủy của động mạch mạc treo tràng trên. Động mạch này chui ra từ động mạch chủ và đi xuống dưới, ngay sau thân tụy. Do đó, một khối u ở vùng này có nguy cơ xâm lấn vào gốc của động mạch mạc treo tràng trên, một tình huống làm cho khối u không thể cắt bỏ được. Mỏm móc thì nằm sau thân của các mạch mạc treo tràng trên, chứ không phải nguyên ủy.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let skipMode = true;
+
+            lines.forEach(line => {
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                // Cập nhật Regex để nhận diện cả các câu dạng "Câu 50 (Case 15):"
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)[^\.\:]*[\.\:]?\s*(.*)/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = isQuestionHeader[2] || '';
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    else if (!line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng)/i)) {
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(55 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(55 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(55 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => { if (appState === 'quiz') setIsPaused(!isPaused); };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                if (percent >= 0.9) return { title: "Nội Tiết & Ngoại Tiết Hoàn Hảo!", text: "Xuất sắc! Bạn đã nắm vững từng góc cạnh của tụy. Các enzyme đang hoạt động 100% công suất!", icon: "fa-vial", color: "text-yellow-600 bg-yellow-50 border-yellow-200" };
+                if (percent >= 0.7) return { title: "Men Tụy Dồi Dào!", text: "Bạn đã làm rất tốt! Nắm vững thêm về liên quan mạch máu là bạn sẽ đạt điểm tuyệt đối.", icon: "fa-stethoscope", color: "text-amber-500 bg-amber-50 border-amber-200" };
+                if (percent >= 0.5) return { title: "Coi Chừng Viêm Tụy Cấp!", text: "Giải phẫu tụy và liên quan với tá tràng khá phức tạp, hãy cố gắng xem lại bản đồ mạch máu nhé!", icon: "fa-book-medical", color: "text-orange-500 bg-orange-50 border-orange-200" };
+                return { title: "Tụy Đang Suy Yếu!", text: "Đừng nản chí! Hãy đọc kỹ giải thích trong tài liệu gốc để nạp thêm 'insulin' kiến thức và làm lại nhé!", icon: "fa-notes-medical", color: "text-red-500 bg-red-50 border-red-200" };
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-amber-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner"><i className="fa-solid fa-vial text-5xl text-white"></i></div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Tụy</h1>
+                                <p className="text-amber-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-blue-100 p-3 rounded-xl text-blue-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p><p className="text-2xl font-black text-slate-800">{questions.length}</p></div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600"><i className="fa-regular fa-clock text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p><p className="text-2xl font-black text-slate-800">55 Phút</p></div>
+                                    </div>
+                                </div>
+                                <div className="bg-amber-50 rounded-2xl p-6 mb-10 border border-amber-100 flex items-start gap-4 text-amber-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-amber-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-amber-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-amber-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button onClick={startQuiz} className="w-full bg-amber-600 hover:bg-amber-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-amber-600/40 flex items-center justify-center gap-3 uppercase tracking-wide">
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300 ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none`}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg"><i className="fa-solid fa-book-open text-xl text-amber-600"></i> Danh sách câu hỏi</h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}><i className="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                if (!!answers[i]) style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                if (currentIndex === i && appState !== 'review') style += " ring-2 ring-amber-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-purple-400 !bg-purple-50 text-purple-600";
+                                return (
+                                    <button key={i} onClick={() => { if (appState === 'review') { document.getElementById(`review-q-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { setCurrentIndex(i); } if(window.innerWidth < 768) setShowMatrix(false); }} className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}>
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-purple-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài</button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm</button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-amber-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-amber-700 transition-colors"><i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu</button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-amber-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-200"><i className="fa-solid fa-vial text-2xl"></i></div>
+                                <div className="hidden sm:block"><h1 className="text-sm font-black text-slate-800 uppercase tracking-tight">Giải Phẫu Tụy</h1><p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu bởi TeamDrCat</p></div>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i> {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-amber-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && <div className="px-5 py-2.5 rounded-2xl font-bold bg-amber-100 text-amber-700 flex items-center gap-2"><i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span></div>}
+                                <button className="md:hidden bg-amber-50 text-amber-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}><i className="fa-solid fa-bars text-lg"></i></button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-8"><i className="fa-solid fa-pause text-5xl"></i></div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <button onClick={togglePause} className="bg-amber-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-amber-200 hover:bg-amber-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50"><i className="fa-solid fa-shield-halved text-4xl"></i></div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            {msg && <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}><i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i><h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3><p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p></div>}
+                                            <div className="flex flex-col items-center gap-1 mb-8"><div className="flex items-baseline gap-2"><span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span><span className="text-2xl font-bold text-slate-300">/ {questions.length}</span></div><p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p></div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100"><p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p><p className="text-xl font-black text-emerald-700">{calculateScore()}</p></div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100"><p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p><p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p></div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100"><p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p><p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p></div>
+                                                <div className="bg-purple-50 p-3 rounded-xl border border-purple-100"><p className="text-[10px] font-black text-purple-600 uppercase mb-1">Cờ</p><p className="text-xl font-black text-purple-700">{flagged.size}</p></div>
+                                            </div>
+                                            <button onClick={restartQuiz} className="w-full bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide mb-3"><i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test</button>
+                                            <button onClick={() => { setAppState('review'); setCurrentIndex(0); }} className="w-full bg-amber-100 hover:bg-amber-200 text-amber-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"><i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm</button>
+                                        </div>
+                                    </div>
+                                ) : appState === 'review' ? (
+                                    <div className="space-y-6 animate-in fade-in duration-300">
+                                        <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex items-center justify-between shadow-sm sticky top-0 z-20"><h2 className="text-lg font-black text-amber-800 uppercase tracking-tight"><i className="fa-solid fa-list-check mr-2"></i> Danh sách tất cả câu hỏi</h2></div>
+                                        {questions.length > 0 ? questions.map((q, index) => {
+                                            const isSelected = !!answers[index];
+                                            const isCorrect = answers[index] === q.answer;
+                                            return (
+                                                <div key={index} id={`review-q-${index}`} className={`bg-white rounded-[1.5rem] shadow-sm border-2 p-6 md:p-8 relative overflow-hidden ${isSelected ? (isCorrect ? 'border-emerald-200' : 'border-red-200') : 'border-slate-200'}`}>
+                                                    <div className="flex justify-between items-center mb-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest text-white shadow-sm ${isSelected ? (isCorrect ? 'bg-emerald-500' : 'bg-red-500') : 'bg-slate-400'}`}>Câu {q.id}</span>
+                                                            {isSelected ? (isCorrect ? <span className="text-emerald-600 font-bold text-sm"><i className="fa-solid fa-check mr-1"></i>Đúng</span> : <span className="text-red-600 font-bold text-sm"><i className="fa-solid fa-xmark mr-1"></i>Sai</span>) : <span className="text-slate-500 font-bold text-sm"><i className="fa-solid fa-minus mr-1"></i>Chưa trả lời</span>}
+                                                        </div>
+                                                    </div>
+                                                    <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{q.question}</h3>
+                                                    <div className="grid gap-3">
+                                                        {['A', 'B', 'C', 'D'].map(key => {
+                                                            const label = q.options[key];
+                                                            if (!label) return null;
+                                                            const isUserChoice = answers[index] === key;
+                                                            const isCorrectOption = q.answer === key;
+                                                            let stateStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-70 grayscale";
+                                                            if (isCorrectOption) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500";
+                                                            else if (isUserChoice) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            return (
+                                                                <div key={key} className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 relative ${stateStyle}`}>
+                                                                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 ${isCorrectOption ? 'bg-emerald-500 text-white border-emerald-500' : isUserChoice ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-2 border-slate-200'}`}>{key}</span>
+                                                                    <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                    {isCorrectOption && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                    {isUserChoice && !isCorrectOption && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            );
+                                        }) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Vui lòng dán toàn bộ nội dung file Word vào biến <b>rawQuizData</b> trong mã nguồn.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {questions.length > 0 ? (
+                                            <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                                <div className="flex justify-between items-center mb-6">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="bg-amber-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                        <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                    </div>
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${flagged.has(currentIndex) ? 'bg-purple-50 border-purple-400 text-purple-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'}`}><i className="fa-solid fa-flag text-sm"></i><span className="hidden sm:inline">Đánh dấu</span></button>
+                                                </div>
+                                                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+                                                <div className="grid gap-3">
+                                                    {['A', 'B', 'C', 'D'].map(key => {
+                                                        const label = currentQ?.options[key];
+                                                        if (!label) return null;
+                                                        const isSelected = answers[currentIndex] === key;
+                                                        const isCorrect = currentQ.answer === key;
+                                                        const showAnswerState = hasAnsweredCurrent;
+                                                        let stateStyle = "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/50";
+                                                        if (showAnswerState) {
+                                                            if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                            else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                        }
+                                                        return (
+                                                            <button key={key} onClick={() => handleSelectAnswer(key)} disabled={showAnswerState} className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}>
+                                                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') : 'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-amber-600 group-hover:text-white group-hover:border-amber-600'}`}>{key}</span>
+                                                                <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200 mt-10">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Hệ thống chưa tìm thấy dữ liệu. Vui lòng mở mã nguồn (index.html) và dán nội dung file Word của bạn vào biến <b>rawQuizData</b>.</p>
+                                            </div>
+                                        )}
+
+                                        {questions.length > 0 && (
+                                            <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                                <button onClick={() => setCurrentIndex(p => Math.max(0, p - 1))} disabled={currentIndex === 0} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span></button>
+                                                <button onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))} disabled={currentIndex === questions.length - 1} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i></button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
